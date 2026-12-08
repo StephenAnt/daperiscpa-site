@@ -187,33 +187,6 @@
   color: var(--grey-800);
 }
 
-/* Recommended column: tinted, outlined in green, one badge on its header */
-.pricing-calc .tier-table .rec {
-  background: var(--green-lighter);
-  border-left: 2px solid var(--green);
-  border-right: 2px solid var(--green);
-}
-.pricing-calc .tier-table thead th.rec {
-  border-top: 2px solid var(--green);
-  border-radius: var(--radius) var(--radius) 0 0;
-}
-.pricing-calc .tier-table tr:last-child td.rec {
-  border-bottom: 2px solid var(--green);
-  border-radius: 0 0 var(--radius) var(--radius);
-}
-.pricing-calc .tier-table .rec-badge {
-  display: inline-block;
-  margin-bottom: 6px;
-  padding: 3px 10px;
-  border-radius: 20px;
-  background: var(--green);
-  color: var(--white);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
 .pricing-calc .tier-table .price {
   display: block;
   font-size: 30px;
@@ -232,15 +205,6 @@
 .pricing-calc .tier-table tr:last-child td { border-bottom: 0; }
 .pricing-calc .tier-table .cta-row td { padding-top: 18px; padding-bottom: 18px; }
 .pricing-calc .tier-table .cta-row .card-btn { padding: 12px 6px; }
-.pricing-calc .tier-table td:not(.rec) .card-btn {
-  background: var(--grey-200);
-  color: var(--grey-800);
-}
-.pricing-calc .tier-table td:not(.rec) .card-btn:hover {
-  background: var(--grey-400);
-  color: var(--white);
-}
-
 .pricing-calc .price-block { margin-bottom: 20px; }
 .pricing-calc .price-lead {
   display: block;
@@ -331,7 +295,6 @@
   .pricing-calc .tier-table thead td:first-child { width: 26%; }
   .pricing-calc .tier-table thead th { padding-left: 2px; padding-right: 2px; overflow-wrap: normal; }
   .pricing-calc .tier-table .tier-name { font-size: 11.5px; }
-  .pricing-calc .tier-table .rec-badge { font-size: 8.5px; padding: 2px 4px; letter-spacing: 0; text-transform: none; }
   .pricing-calc .tier-table .price { font-size: 19px; }
   .pricing-calc .tier-table .price-suffix { font-size: 11px; margin-left: 0; }
   .pricing-calc .tier-table .cta-row .card-btn { font-size: 10.5px; padding: 9px 0; border-radius: 16px; white-space: nowrap; }
