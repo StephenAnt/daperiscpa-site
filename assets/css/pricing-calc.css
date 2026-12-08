@@ -119,66 +119,126 @@
   font-style: italic;
 }
 
-/* Tier cards */
-.pricing-calc .tiers {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+/* Comparison tables */
+.pricing-calc .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pricing-calc .tier-table-wrap {
   padding: 24px;
   background: var(--cream);
   border: 1px solid var(--grey-200);
   border-top: none;
 }
-@media (max-width: 900px) {
-  .pricing-calc .tiers { grid-template-columns: 1fr; }
-}
 
-.pricing-calc .tier {
+.pricing-calc .tier-table {
+  --stick: 72px; /* height of the sticky site header, so column names stay visible */
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
   background: var(--white);
-  border: 2px solid var(--grey-200);
+  border: 1px solid var(--grey-200);
   border-radius: var(--radius);
-  padding: 28px 24px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-size: 14px;
 }
-.pricing-calc .tier:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
+.pricing-calc .tier-table th,
+.pricing-calc .tier-table td {
+  padding: 12px 14px;
+  text-align: center;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--grey-200);
+  color: var(--grey-800);
+  line-height: 1.4;
+  overflow-wrap: break-word;
 }
-.pricing-calc .tier.featured {
-  border-color: var(--green);
-  box-shadow: var(--shadow-strong);
-  transform: scale(1.02);
-  background: var(--green-lighter);
-}
-@media (max-width: 900px) {
-  .pricing-calc .tier.featured { transform: none; }
-}
-
-.pricing-calc .entity-tag {
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  color: var(--green-accent);
-  margin-bottom: 6px;
-}
-
-.pricing-calc .tier-name {
-  font-size: 20px;
+.pricing-calc .tier-table tbody th {
+  text-align: left;
   font-weight: 600;
   color: var(--grey-800);
-  margin-bottom: 4px;
+  background: var(--white);
+}
+.pricing-calc .tier-table col.label,
+.pricing-calc .tier-table thead td:first-child { width: 24%; }
+
+.pricing-calc .tier-table thead th,
+.pricing-calc .tier-table thead td {
+  position: sticky;
+  top: var(--stick);
+  z-index: 2;
+  background: var(--white);
+  border-bottom: 2px solid var(--grey-200);
+  padding-top: 16px;
+  padding-bottom: 14px;
+}
+.pricing-calc .tier-table .tier-name {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
   font-family: Georgia, serif;
+  color: var(--grey-800);
 }
 
-.pricing-calc .tier-desc {
-  font-size: 13px;
-  color: var(--grey-600);
-  margin-bottom: 20px;
-  min-height: 20px;
+/* Recommended column: tinted, outlined in green, one badge on its header */
+.pricing-calc .tier-table .rec {
+  background: var(--green-lighter);
+  border-left: 2px solid var(--green);
+  border-right: 2px solid var(--green);
+}
+.pricing-calc .tier-table thead th.rec {
+  border-top: 2px solid var(--green);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.pricing-calc .tier-table tr:last-child td.rec {
+  border-bottom: 2px solid var(--green);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.pricing-calc .tier-table .rec-badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--green);
+  color: var(--white);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.pricing-calc .tier-table .price {
+  display: block;
+  font-size: 30px;
+}
+.pricing-calc .tier-table .price-suffix {
+  display: block;
+  margin: 4px 0 0;
+}
+
+/* Included / not included marks (screen readers get the words) */
+.pricing-calc .tier-table .mark { font-size: 16px; font-weight: 700; }
+.pricing-calc .tier-table .mark.yes { color: var(--green-accent); }
+.pricing-calc .tier-table .mark.no { color: var(--grey-400); }
+
+.pricing-calc .tier-table tr:last-child th,
+.pricing-calc .tier-table tr:last-child td { border-bottom: 0; }
+.pricing-calc .tier-table .cta-row td { padding-top: 18px; padding-bottom: 18px; }
+.pricing-calc .tier-table .cta-row .card-btn { padding: 12px 6px; }
+.pricing-calc .tier-table td:not(.rec) .card-btn {
+  background: var(--grey-200);
+  color: var(--grey-800);
+}
+.pricing-calc .tier-table td:not(.rec) .card-btn:hover {
+  background: var(--grey-400);
+  color: var(--white);
 }
 
 .pricing-calc .price-block { margin-bottom: 20px; }
@@ -207,13 +267,6 @@
   color: var(--grey-600);
 }
 
-.pricing-calc .divider {
-  height: 1px;
-  background: var(--grey-200);
-  margin: 20px 0;
-}
-.pricing-calc .tier.featured .divider { background: #d8e5d1; }
-
 .pricing-calc .features {
   list-style: none;
   padding: 0;
@@ -236,12 +289,6 @@
   color: var(--green-accent);
   font-weight: 700;
 }
-.pricing-calc .features li.muted { color: var(--grey-400); }
-.pricing-calc .features li.muted::before {
-  content: "–";
-  color: var(--grey-400);
-}
-
 /* Card button */
 .pricing-calc .card-btn {
   display: block;
@@ -257,33 +304,38 @@
   transition: background 0.15s ease;
 }
 .pricing-calc .card-btn:hover { background: var(--green-dark); }
-.pricing-calc .tier:not(.featured) .card-btn {
-  background: var(--grey-200);
-  color: var(--grey-800);
-}
-.pricing-calc .tier:not(.featured) .card-btn:hover {
-  background: var(--grey-400);
-  color: var(--white);
-}
-
-/* Footer */
+/* Footnote under the tables */
 .pricing-calc .calc-footer {
   background: var(--cream);
   border: 1px solid var(--grey-200);
   border-top: none;
-  border-radius: 0 0 var(--radius) var(--radius);
-  padding: 18px 24px;
+  padding: 4px 24px 18px;
   text-align: center;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--grey-600);
-  font-style: italic;
 }
+.pricing-calc .calc-footer p { margin: 10px auto 0; max-width: 78ch; }
 
 @media (max-width: 600px) {
   .pricing-calc .header h3 { font-size: 22px; }
-  .pricing-calc .tiers,
   .pricing-calc .controls { padding: 20px 16px; }
   .pricing-calc .price { font-size: 30px; }
+
+  /* Phone: same table, no sideways scroll. Row labels stay in the left column, the three
+     tier columns stay side by side, and every dash stays visible. */
+  .pricing-calc .tier-table-wrap { padding: 12px 6px; }
+  .pricing-calc .tier-table { font-size: 11.5px; }
+  .pricing-calc .tier-table th,
+  .pricing-calc .tier-table td { padding: 8px 4px; line-height: 1.3; }
+  .pricing-calc .tier-table tbody th { padding: 8px 2px 8px 6px; font-size: 11px; }
+  .pricing-calc .tier-table thead td:first-child { width: 26%; }
+  .pricing-calc .tier-table thead th { padding-left: 2px; padding-right: 2px; overflow-wrap: normal; }
+  .pricing-calc .tier-table .tier-name { font-size: 11.5px; }
+  .pricing-calc .tier-table .rec-badge { font-size: 8.5px; padding: 2px 4px; letter-spacing: 0; text-transform: none; }
+  .pricing-calc .tier-table .price { font-size: 19px; }
+  .pricing-calc .tier-table .price-suffix { font-size: 11px; margin-left: 0; }
+  .pricing-calc .tier-table .cta-row .card-btn { font-size: 10.5px; padding: 9px 0; border-radius: 16px; white-space: nowrap; }
+  .pricing-calc .calc-footer { padding: 2px 16px 16px; font-size: 12px; }
 }
 
 /* One-time planning session banner (full width, below the tier cards) */
@@ -291,7 +343,8 @@
   background: var(--cream);
   border: 1px solid var(--grey-200);
   border-top: none;
-  padding: 0 24px 24px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 8px 24px 24px;
 }
 .pricing-calc .pb-card {
   display: grid;
