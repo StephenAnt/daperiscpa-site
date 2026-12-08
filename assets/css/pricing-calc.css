@@ -146,7 +146,7 @@
   border-collapse: separate;
   border-spacing: 0;
   background: var(--white);
-  border: 1px solid var(--grey-200);
+  border: 2px solid var(--green);
   border-radius: var(--radius);
   font-size: 14px;
 }
