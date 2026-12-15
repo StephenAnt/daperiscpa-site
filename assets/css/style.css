@@ -508,3 +508,34 @@ article.post td:first-child { font-weight: 700; }
 
 /* Visually matches h1 where a second heading was demoted from h1 to h2 for a single-H1 page */
 h2.h-lg { font-size: clamp(2.4rem, 5.4vw, 4.1rem); }
+
+/* ---------- homepage additions ---------- */
+.site-nav .nav-cta a {
+  background: var(--white); color: var(--green);
+  padding: 10px 18px; border-radius: var(--radius); font-weight: 700;
+}
+.site-nav .nav-cta a:hover, .site-nav .nav-cta a:focus-visible {
+  background: var(--green-pale); color: var(--green-dark); text-decoration: none;
+}
+.trust-badges {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 18px;
+  margin-top: 22px;
+}
+.trust-badges img { width: 72px; height: 72px; object-fit: contain; }
+.fit .old h3 { color: var(--muted); }
+.situation h3 { color: var(--green); }
+.situation .outcome {
+  margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--green-line);
+}
+.steps { list-style: none; margin: 0; padding: 0; }
+.step-num {
+  display: block; font-family: var(--sans); font-weight: 700;
+  font-size: 2.4rem; line-height: 1; color: var(--green-light); margin-bottom: 16px;
+}
+@media (max-width: 940px) {
+  .site-nav .nav-cta a { margin: 10px 0; width: auto; padding: 12px 18px; }
+}
+.services-strip { font-family: var(--sans); font-size: 1.05rem; font-weight: 500; margin: 0; }
+.services-strip a { color: var(--green); }
+.pillar .readmore { margin-top: 20px; font-family: var(--sans); font-size: .95rem; font-weight: 500; }
+.site-nav .nav-cta a[aria-current="page"] { text-decoration: none; }
