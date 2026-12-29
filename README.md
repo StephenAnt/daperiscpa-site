@@ -16,7 +16,7 @@ cpa-services/                           CPA Services overview
   business-entity-advisory-setup/
   secure-client-portal/
 articles/                               Article index + article pages
-schedule-a-strategy-session/
+schedule-a-call/
 assets/css/style.css                    All styling
 CNAME                                   Custom domain for GitHub Pages
 sitemap.xml, robots.txt, .nojekyll
@@ -76,7 +76,7 @@ Pages are plain HTML. To change wording, open the relevant `index.html`, find th
 
 ### Path naming — lowercase only, always
 
-Every directory in this site is lowercase-kebab-case (`articles/`, `schedule-a-strategy-session/`, `cpa-services/business-entity-advisory-setup/`, etc.). The site briefly used title-case paths (`Articles/`, `Schedule-a-Strategy-Session/`) early on and was migrated off them — but this repo is worked on from a Mac, whose filesystem (APFS) is **case-insensitive**: `Articles/` and `articles/` are the same physical file on disk, even though git treats them as two different tracked paths.
+Every directory in this site is lowercase-kebab-case (`articles/`, `schedule-a-call/`, `cpa-services/business-entity-advisory-setup/`, etc.). The site briefly used title-case paths (`Articles/`, `Schedule-a-Strategy-Session/`) early on and was migrated off them — but this repo is worked on from a Mac, whose filesystem (APFS) is **case-insensitive**: `Articles/` and `articles/` are the same physical file on disk, even though git treats them as two different tracked paths.
 
 That mismatch is what let the old title-case paths quietly survive in git for months alongside their lowercase replacements: since both paths point at one real file locally, any edit to the real (lowercase) article silently overwrote whatever content git had on record for the title-case path too — which is why a title-case URL would occasionally reappear live serving duplicate content instead of the `noindex` redirect stub it was supposed to be. (Cleaned up in the commit that added this note — see git log if you need the history.)
 
